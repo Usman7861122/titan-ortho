@@ -1,0 +1,16 @@
+---
+import Testimonials from '../react/Testimonials';
+---
+<section id="testimonials" class="parallax-fixed relative overflow-hidden py-24 lg:py-32" style="background-image: url('/images/stock/parallax.jpg');">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-br from-ink/90 via-navy/80 to-crimson-dark/60"></div>
+  <div aria-hidden="true" class="absolute inset-0 bg-ink/25"></div>
+  <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:px-8">
+    <div>
+      <p class="eyebrow eyebrow-light">Testimonials</p>
+      <h2 class="mt-5 text-4xl font-semibold text-white sm:text-5xl">Patients who are back to doing what they love.</h2>
+      <p class="mt-6 text-lg text-white/75">Real words from the people we have had the privilege to care for here in Memphis.</p>
+      <a href="#contact" class="btn btn-primary mt-8">Become a Patient</a>
+    </div>
+    <Testimonials client:visible />
+  </div>
+</section>

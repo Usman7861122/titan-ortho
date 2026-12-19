@@ -1,0 +1,23 @@
+---
+import { ArrowRight, Phone } from 'lucide-react';
+import { SITE } from '../../lib/site';
+---
+<!-- Fixed-window parallax: the photo stays still while the page scrolls past it. Swap parallax.jpg for the licensed photo. -->
+<section
+  class="parallax-fixed relative flex min-h-screen items-center justify-center overflow-hidden text-center text-white"
+  style="background-image: url('/images/real/building.jpg');"
+>
+  <div class="absolute inset-0 bg-gradient-to-b from-ink/80 via-navy/60 to-ink/85"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(212,42,60,.25),transparent_60%)]"></div>
+  <div class="relative z-10 mx-auto max-w-4xl px-6 py-28">
+    <p class="eyebrow eyebrow-light justify-center">Memphis, Tennessee</p>
+    <h2 class="mt-6 text-5xl font-semibold sm:text-6xl lg:text-7xl">Get Expert Orthopedic Care Today</h2>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-white/85 sm:text-xl">
+      Don't let pain slow you down. Same-day walk-ins are welcome, and our team will help you find the fastest path back to the things you love.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <a href="#contact" class="btn btn-primary">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></a>
+      <a href={SITE.phoneHref} class="btn btn-outline-light"><Phone size={18} aria-hidden="true" /> {SITE.phone}</a>
+    </div>
+  </div>
+</section>

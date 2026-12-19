@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroIsland from '../components/react/HeroIsland';
+import About from '../components/astro/About.astro';
+import Services from '../components/astro/Services.astro';
+import BodyMapSection from '../components/astro/BodyMapSection.astro';
+import ParallaxCta from '../components/astro/ParallaxCta.astro';
+import Providers from '../components/astro/Providers.astro';
+import Testimonials from '../components/astro/Testimonials.astro';
+import GetToKnow from '../components/astro/GetToKnow.astro';
+import Insurance from '../components/astro/Insurance.astro';
+import Blog from '../components/astro/Blog.astro';
+import Contact from '../components/astro/Contact.astro';
+---
+
+<BaseLayout>
+  <HeroIsland client:load />
+  <About />
+  <Services />
+  <BodyMapSection />
+  <ParallaxCta />
+  <Providers />
+  <Testimonials />
+  <GetToKnow />
+  <Insurance />
+  <Blog />
+  <Contact />
+</BaseLayout>

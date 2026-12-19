@@ -1,0 +1,36 @@
+---
+import Logo from '../react/Logo';
+import { SITE } from '../../lib/site';
+const year = 2027; // site goes live in 2027
+---
+<footer class="bg-ink-live relative overflow-hidden border-t border-white/10 text-white/80">
+  <div class="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
+    <div>
+      <Logo client:visible />
+      <p class="mt-6 max-w-xs text-sm leading-relaxed">Orthopedic care and physical therapy for Memphis athletes and active adults.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2 class="font-sans text-sm font-bold uppercase tracking-[0.2em] text-white">Explore</h2>
+      <ul class="mt-5 space-y-3 text-sm">
+        {SITE.nav.map((n) => <li><a href={n.href} class="hover:text-white">{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div>
+      <h2 class="font-sans text-sm font-bold uppercase tracking-[0.2em] text-white">Services</h2>
+      <ul class="mt-5 space-y-3 text-sm">
+        <li>Shoulder Pain</li><li>Knee Pain</li><li>Sports Medicine</li><li>ACL Injuries</li><li>Arthritis</li><li>Minimally Invasive Surgery</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-sans text-sm font-bold uppercase tracking-[0.2em] text-white">Visit us</h2>
+      <address class="mt-5 space-y-3 text-sm not-italic">
+        <p>{SITE.address.street}<br />{SITE.address.city}, {SITE.address.state} {SITE.address.zip}</p>
+        <p><a href={SITE.phoneHref} class="hover:text-white">{SITE.phone}</a><br /><a href={SITE.phone2Href} class="hover:text-white">{SITE.phone2}</a></p>
+        <p>{SITE.hours}</p>
+      </address>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-6 text-center text-xs text-white/60">
+    © {year} {SITE.name} and Physical Therapy. All rights reserved.
+  </div>
+</footer>

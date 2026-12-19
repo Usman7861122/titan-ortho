@@ -1,0 +1,6 @@
+---
+import Header from '../react/Header';
+interface Props { solid?: boolean }
+const { solid = false } = Astro.props;
+---
+<Header client:load solid={solid} />

@@ -1,0 +1,36 @@
+---
+import { CheckCircle2 } from 'lucide-react';
+import VideoEmbed from '../react/VideoEmbed';
+import FadeIn from '../react/FadeIn';
+import { SITE } from '../../lib/site';
+const list = ['Arthroscopy', 'Orthopedic fractures', 'Foot & ankle conditions', 'Sports medicine & ACL', "Workers' compensation", 'Physical therapy'];
+---
+<section id="get-to-know" class="bg-white-live relative overflow-hidden py-24 lg:py-32">
+  <div class="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+    <FadeIn client:visible>
+      <p class="eyebrow">Our Story</p>
+      <h2 class="mt-5 text-4xl font-semibold text-navy sm:text-5xl">Get to Know Our Memphis Orthopedic Group, Memphis, TN</h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink/80">
+        Titan Orthopedics was founded in 2016 by Dr. John Lochemes, who brings more than 30 years of experience that began in foot and ankle care.
+        Today our team treats everything from sports injuries to arthritis, always with a patient-first approach.
+      </p>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+        {list.map((l) => (
+          <li class="group relative flex cursor-default items-center gap-3 overflow-hidden rounded-[10px] border border-navy/10 bg-white/70 px-4 py-3.5 font-medium text-navy shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-transparent hover:text-white hover:shadow-xl">
+            <span class="absolute inset-0 -z-0 origin-left scale-x-0 bg-gradient-to-r from-navy to-steel transition-transform duration-500 ease-out group-hover:scale-x-100" aria-hidden="true"></span>
+            <span class="absolute left-0 top-0 h-full w-1 bg-crimson opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true"></span>
+            <CheckCircle2 size={22} className="relative shrink-0 text-crimson transition-transform duration-500 group-hover:rotate-[360deg] group-hover:scale-110 group-hover:text-white" aria-hidden="true" />
+            <span class="relative transition-transform duration-300 group-hover:translate-x-1">{l}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#contact" class="btn btn-primary">Schedule a Visit</a>
+        <a href="#providers" class="btn btn-outline">Meet the Team</a>
+      </div>
+    </FadeIn>
+    <FadeIn client:visible delay={0.15}>
+      <VideoEmbed client:visible videoId={SITE.videoId} title="Get to know Titan Orthopedics" />
+    </FadeIn>
+  </div>
+</section>

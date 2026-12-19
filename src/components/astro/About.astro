@@ -1,0 +1,75 @@
+---
+import OutlineWord from '../react/OutlineWord';
+import CountUp from '../react/CountUp';
+import FadeIn from '../react/FadeIn';
+import { Award, HeartHandshake, Microscope } from 'lucide-react';
+
+const pillars = [
+  { Icon: Microscope, title: 'Diagnostic technology', text: 'Accurate answers first, so treatment targets the real cause.' },
+  { Icon: Award, title: 'Evidence-based treatment', text: 'Proven methods, from therapy to minimally invasive surgery.' },
+  { Icon: HeartHandshake, title: 'Personalized care plans', text: 'Your goals, your pace, guided by a team that knows your name.' },
+];
+---
+
+<section id="about" class="bg-sand-live relative overflow-hidden py-24 lg:py-32">
+  <!-- oversized outlined word for depth -->
+  <div class="absolute -left-6 top-6 max-lg:hidden"><OutlineWord client:visible /></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-24 lg:px-8">
+    <!-- Collage -->
+    <FadeIn client:visible>
+      <div class="relative mx-auto max-w-xl pb-16 pr-10 pt-6">
+        <div class="absolute -left-5 top-0 h-[88%] w-[88%] rounded-[14px] border-2 border-gold/70" aria-hidden="true"></div>
+        <div class="img-sq relative shadow-[0_40px_80px_-30px_rgba(6,25,42,.6)]">
+          <img src="/images/real/team.jpg" alt="The Titan Orthopedics care team" loading="lazy" class="object-top" />
+        </div>
+        <div class="img-sq absolute -bottom-2 right-0 w-[46%] border-[6px] border-sand shadow-2xl">
+          <img src="/images/real/surgery.jpg" alt="Titan surgeons performing an arthroscopic procedure" loading="lazy" />
+        </div>
+        <!-- rotating badge -->
+        <div class="absolute -left-4 bottom-4 flex h-32 w-32 items-center justify-center rounded-full bg-crimson text-white shadow-xl">
+          <svg viewBox="0 0 120 120" class="spin-slow absolute inset-0" aria-hidden="true">
+            <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+            <text font-size="10.5" fill="#fff" font-weight="600"><textPath href="#circ" textLength="283" lengthAdjust="spacing">SINCE 2016 • MEMPHIS, TN • TITAN •</textPath></text>
+          </svg>
+          <span class="font-serif text-3xl font-bold">2016</span>
+        </div>
+      </div>
+    </FadeIn>
+
+    <!-- Copy -->
+    <div>
+      <FadeIn client:visible>
+        <p class="eyebrow">About Our Practice</p>
+        <h2 class="mt-5 text-4xl font-semibold text-navy sm:text-5xl">
+          Patient-first orthopedic care, built on real experience.
+        </h2>
+        <p class="mt-6 text-lg leading-relaxed text-ink/80 first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-6xl first-letter:font-bold first-letter:leading-[0.85] first-letter:text-crimson">
+          At Titan Orthopedics and Physical Therapy, every visit starts with listening. We combine diagnostic technology,
+          evidence-based treatment and a care plan shaped around your life, so you can get back to the sports, work and moments that matter.
+        </p>
+      </FadeIn>
+
+      <ul class="mt-10 space-y-5">
+        {pillars.map(({ Icon, title, text }, i) => (
+          <li class="group flex gap-5 rounded-[14px] border border-navy/10 bg-white/70 p-5 backdrop-blur transition hover:-translate-y-1 hover:border-crimson/40 hover:shadow-xl">
+            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-[10px] bg-navy text-white transition group-hover:bg-crimson">
+              <Icon size={26} aria-hidden="true" />
+            </span>
+            <div>
+              <h3 class="text-xl font-semibold text-navy"><span class="mr-2 text-crimson">0{i + 1}</span>{title}</h3>
+              <p class="mt-1 text-ink/75">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-10 grid grid-cols-3 gap-4 border-y border-navy/15 py-8 text-center">
+        <div><p class="font-serif text-5xl font-bold text-navy"><CountUp client:visible to={30} suffix="+" /></p><p class="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink/70">Years of experience</p></div>
+        <div><p class="font-serif text-5xl font-bold text-navy">2016</p><p class="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink/70">Practice founded</p></div>
+        <div><p class="font-serif text-3xl font-bold leading-[3.5rem] text-navy">Same&#8209;day</p><p class="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink/70">Walk&#8209;ins welcome</p></div>
+      </div>
+      <a href="#providers" class="btn btn-primary mt-9">Meet Our Providers</a>
+    </div>
+  </div>
+</section>
